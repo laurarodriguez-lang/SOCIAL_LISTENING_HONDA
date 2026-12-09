@@ -108,11 +108,11 @@ html,body{background:#f3f2ef!important}
 .ac .ng{margin-bottom:22px}.ac .ngh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;font-size:14px;margin-bottom:6px}.ac .ngh span{font:800 12px var(--mono);color:#E40521}.ac .ng .rb{margin:0 0 12px;height:10px;background:#e8e6e0}.ac .ng .qs{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .ac .rl3{grid-template-columns:minmax(0,1fr) auto auto}.ac a.rt{color:#111214;text-decoration:none}.ac a.rt:hover{color:#E40521;text-decoration:underline}.ac .tile .s{font:700 11px var(--mono);margin-top:8px;opacity:.9}
 .ac .m5{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:1000px){.ac .m5{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}}
-.ac{display:flex;flex-direction:column}.ac .hero{order:1}.ac .ctl{order:2}.ac .band{order:3;border:3px solid #111214;box-shadow:6px 6px 0 #111214;margin-bottom:34px}.ac .tabs{order:4}.ac section{order:5}.ac .foot{order:6}
+.ac{display:flex;flex-direction:column}.ac .hero{order:1}.ac .ctl{order:2}.ac .band{order:4;border:3px solid #111214;box-shadow:6px 6px 0 #111214;margin-bottom:34px}.ac .tabs{order:3}.ac section{order:5}.ac .foot{order:6}
 .ac .sb{justify-content:space-between;gap:12px;flex-wrap:wrap}.ac .acts{display:flex;gap:8px;flex-wrap:wrap}.ac .qin{min-width:230px;flex:1 1 230px;max-width:360px}.ac .hasta{display:block;margin-top:6px;font:700 11px var(--mono);letter-spacing:.08em}.ac .vm{font:700 11px var(--mono);color:#55565d;margin:2px 0 4px}
 .ac .blk{margin:38px 0 10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:4px solid #111214;padding-bottom:8px}.ac .blk span{font:800 13px var(--mono);color:#fff;background:#E40521;padding:4px 8px;border:2px solid #111214}.ac .blk h3{margin:0;font:900 clamp(22px,3vw,32px)/1 Impact,'Arial Black',sans-serif;text-transform:uppercase;letter-spacing:.01em}.ac .bln{margin:0 0 12px;font-size:14px;line-height:1.5;color:#33343a;max-width:900px}.ac .nb{font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#55565d;margin:0 0 16px}.ac .nb.w{color:#7a0210;background:#fde6e9;border-left:4px solid #E40521;padding:6px 10px}.ac .nb:empty{display:none}
 .ac .idx{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.ac .idx button{font:800 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;border:2px solid #111214;background:#fff;padding:6px 10px;cursor:pointer}.ac .idx button:hover{background:#111214;color:#fff}
-.ac .how{order:4;margin:0 0 22px;border:3px solid #111214;background:#fff;box-shadow:5px 5px 0 #111214}.ac .how summary{cursor:pointer;font:800 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:10px 14px}.ac .how .hb2{padding:4px 18px 16px;font-size:14px;line-height:1.55;display:grid;gap:8px;max-width:980px}.ac .how .hb2 p{margin:0}
+.ac .how{order:5;margin:0 0 22px;border:3px solid #111214;background:#fff;box-shadow:5px 5px 0 #111214}.ac .how summary{cursor:pointer;font:800 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:10px 14px}.ac .how .hb2{padding:4px 18px 16px;font-size:14px;line-height:1.55;display:grid;gap:8px;max-width:980px}.ac .how .hb2 p{margin:0}
 .ac .cf{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px}.ac .cf .lb{font:800 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#55565d;margin-right:2px}.ac .cf .chip{padding:4px 9px;font-size:12px}
 .ac .cmpr{margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ac .cmpr b{font:800 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#55565d}.ac .cmpr .dl{margin:0;border:2px solid #111214}
 .ac .rl>div{min-width:0}.ac a.rt{display:block;color:inherit;text-decoration:none}.ac a.rt:hover{text-decoration:underline}
@@ -145,6 +145,7 @@ html,body{background:#f3f2ef!important}
 </div>
 </div>
 </header>
+<div class='tabs' role='tablist'><button class='tab' role='tab' data-tab='muestra' aria-selected='true'>Muestra total</button><button class='tab' role='tab' data-tab='honda' aria-selected='false'>Honda</button><button class='tab' role='tab' data-tab='vs' aria-selected='false'>Honda vs. competencia</button><button class='tab' role='tab' data-tab='eventos' aria-selected='false'>Eventos</button><button class='tab' role='tab' data-tab='alertas' aria-selected='false'>Alertas y temas</button></div>
 <div class='band'>
 <div class='bl'><div>Casa Manglar · Honda Colombia<small class='hasta' data-draw='hasta' data-source='rango'></small></div></div>
 <div class='bs'><b>Menciones del periodo</b><span data-draw='num' data-source='kpis' data-field='total' data-row='0'>—</span><div class='dl' data-draw='delta' data-source='delta' data-f='n'></div></div>
@@ -160,7 +161,7 @@ html,body{background:#f3f2ef!important}
 </details>
 <div class='sb'><div class='active chips' data-draw='f_active'></div></div>
 </div>
-<div class='tabs' role='tablist'><button class='tab' role='tab' data-tab='muestra' aria-selected='true'>Muestra total</button><button class='tab' role='tab' data-tab='honda' aria-selected='false'>Honda</button><button class='tab' role='tab' data-tab='vs' aria-selected='false'>Honda vs. competencia</button><button class='tab' role='tab' data-tab='eventos' aria-selected='false'>Eventos</button><button class='tab' role='tab' data-tab='alertas' aria-selected='false'>Alertas y temas</button></div>
+
 <details class='how'><summary>Cómo se lee y cómo se mide este tablero</summary><div class='hb2'>
 <p class='now' data-draw='ahora' data-source='periodo'></p>
 <p><b>Qué estás viendo.</b> Una selección de publicaciones y comentarios de TikTok sobre Honda y otras marcas de motos, hasta la fecha que aparece en «Datos hasta». Cada post o comentario cuenta como una mención.</p>
