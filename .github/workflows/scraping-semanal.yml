@@ -1,0 +1,20 @@
+name: Scraping semanal
+on:
+  workflow_dispatch:   # por ahora solo manual; el horario se activa en el paso 8
+    inputs:
+      dias: {description: "Días hacia atrás", default: "7"}
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python scraper/scrape_semanal.py --dias "${{ inputs.dias || 7 }}"
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ENDPOINT: ${{ secrets.ENDPOINT }}
+      - uses: actions/upload-artifact@v4
+        with: {name: semana, path: salida/}
