@@ -77,7 +77,8 @@ def clasificar(lote):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dias", type=int, default=7)
-    ap.add_argument("--max-comentarios", type=int, default=100)
+    ap.add_argument("--max-comentarios", type=int, default=30)
+    ap.add_argument("--dias-video", type=int, default=14, help="antigüedad máxima de los videos a revisar")
     ap.add_argument("--sin-clasificar", action="store_true")
     ap.add_argument("--salida", default="salida")
     a = ap.parse_args()
@@ -97,20 +98,19 @@ def main():
     print(f"Hoja: {len(existentes)} filas; eventos activos: {[e['Evento'] for e in activos]}")
 
     # 2) Búsqueda de videos: marcas x temas + eventos
-    consultas = [f"{m} {t} motos colombia".replace("  ", " ").strip() for m in MARCAS for t in TEMAS[:1]]
-    consultas += [f"{m} {t}" for m in MARCAS for t in TEMAS[1:3]]
+    consultas = [f"{m} motos colombia" for m in MARCAS] + [f"{m} fallas garantia" for m in MARCAS]
     for e in activos:
         consultas += [str(e["Evento"]).lower()] + [f"{str(e['Evento']).lower()} {m.lower()}" for m in MARCAS]
     videos = apify_run("clockworks/tiktok-scraper", {
-        "searchQueries": consultas, "resultsPerPage": 30, "searchSection": "/video",
-        "oldestPostDateUnified": str(desde - dt.timedelta(days=30)),  # videos recientes; sus comentarios son de la semana
-        "shouldDownloadVideos": False, "shouldDownloadCovers": False}, 6)
+        "searchQueries": consultas, "resultsPerPage": 15, "searchSection": "/video",
+        "oldestPostDateUnified": str(hoy - dt.timedelta(days=a.dias_video)),  # videos de las últimas 2 semanas
+        "shouldDownloadVideos": False, "shouldDownloadCovers": False}, 2)
     vids = {v["webVideoUrl"]: v for v in videos if v.get("commentCount", 0) > 0}
     print(f"Videos con comentarios: {len(vids)}")
 
     # 3) Comentarios
     coms = apify_run("clockworks/tiktok-comments-scraper", {
-        "postURLs": list(vids), "commentsPerPost": a.max_comentarios, "maxRepliesPerComment": 0}, 6)
+        "postURLs": list(vids), "commentsPerPost": a.max_comentarios, "maxRepliesPerComment": 0}, 2)
     nuevos, descartados = [], []
     for c in coms:
         t = (c.get("text") or "").strip()
