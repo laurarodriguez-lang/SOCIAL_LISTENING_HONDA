@@ -7,7 +7,7 @@ NO escribe en el Google Sheet: deja un CSV con las 17 columnas de "Muestra Total
 Variables de entorno: APIFY_TOKEN, ANTHROPIC_API_KEY, ENDPOINT (URL del Apps Script).
 Uso: python scraper/scrape_semanal.py [--dias 7] [--max-comentarios 100] [--sin-clasificar]
 """
-import argparse, csv, datetime as dt, json, os, re, sys, time, urllib.parse, urllib.request
+import argparse, csv, datetime as dt, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 APIFY = os.environ.get("APIFY_TOKEN", "")
 ANTHROPIC = os.environ.get("ANTHROPIC_API_KEY", "")
@@ -28,8 +28,12 @@ norm = lambda s: re.sub(r"\W+", "", (s or "").lower())
 def http(url, data=None, headers=None, timeout=120):
     req = urllib.request.Request(url, data=json.dumps(data).encode() if data is not None else None,
                                  headers={"Content-Type": "application/json", **(headers or {})})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        cuerpo = e.read().decode("utf-8", "replace")[:500]
+        raise RuntimeError(f"HTTP {e.code} en {url.split('?')[0]}: {cuerpo}") from None
 
 
 def apify_run(actor, entrada, max_usd):
