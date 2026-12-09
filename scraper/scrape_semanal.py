@@ -59,7 +59,8 @@ def clasificar(lote):
     """Pide a Claude clasificar comentarios (lista de dicts con i, texto, video_texto)."""
     prompt = (
         "Clasifica comentarios de TikTok sobre motos en Colombia para un estudio de social listening de Honda. "
-        "Para cada uno devuelve JSON: {i, rel (false si es spam/chiste/sin opinión útil), marca (Honda, Yamaha, AKT, "
+        "IMPORTANTE: rel=false si el comentario o su video NO trata de motos, marcas de motos, concesionarios, repuestos o la feria de motos (por ejemplo estafas financieras, sorteos de carros, entradas a conciertos o eventos deportivos, noticias de otros temas). 'Estafas y concesionarios falsos' solo aplica si la estafa es sobre compra/venta de motos, concesionarios o asesores falsos de una marca de motos. 'robarse las miradas' y similares NO son estafa. "
+        "Para cada uno devuelve JSON: {i, rel (false si es spam/chiste/sin opinión útil o no es de motos), marca (Honda, Yamaha, AKT, "
         "Suzuki, Auteco, Multimarca, o 'Motos Colombia (X)' para otra marca; la marca DE LA QUE SE COMENTA), "
         "modelo (o 'No especificado'), sent (Positivo=elogia/quiere comprar/recomienda; Negativo=queja, crítica, "
         "precio alto, desconfianza; Neutro=pregunta, dato, comparación sin juicio), "
