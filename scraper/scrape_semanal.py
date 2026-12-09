@@ -64,7 +64,9 @@ def clasificar(lote):
     r = http("https://api.anthropic.com/v1/messages",
              {"model": MODELO, "max_tokens": 8000, "messages": [{"role": "user", "content": prompt}]},
              {"x-api-key": ANTHROPIC, "anthropic-version": "2023-06-01"}, timeout=300)
-    t = r["content"][0]["text"]
+    t = "".join(b.get("text", "") for b in r.get("content", []) if b.get("type") == "text")
+    if not t:
+        raise RuntimeError(f"Respuesta sin texto de Claude: {str(r)[:300]}")
     return json.loads(t[t.find("["): t.rfind("]") + 1])
 
 
@@ -121,7 +123,12 @@ def main():
         lote = nuevos[k:k + 40]
         ent = [{"i": k + j, "texto": c["text"], "video_texto": (vids.get(c["videoWebUrl"], {}).get("text") or "")[:200]}
                for j, c in enumerate(lote)]
-        res = {o["i"]: o for o in clasificar(ent)} if (ANTHROPIC and not a.sin_clasificar) else {}
+        res = {}
+        if ANTHROPIC and not a.sin_clasificar:
+            try:
+                res = {o["i"]: o for o in clasificar(ent)}
+            except Exception as err:  # un lote fallido no tumba la corrida: queda "SIN CLASIFICAR"
+                print(f"  aviso: lote {k} sin clasificar ({err})", file=sys.stderr)
         for j, c in enumerate(lote):
             o = res.get(k + j, {})
             if res and not o.get("rel"): descartados.append((c, "no relevante")); continue
